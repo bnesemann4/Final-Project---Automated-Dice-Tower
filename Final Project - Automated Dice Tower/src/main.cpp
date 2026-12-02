@@ -7,11 +7,11 @@
 #include <WiFiClient.h>
 #include <time.h>
 
-constexpr char wifiSsid[] = "NSA Security Van HQ";  // this was tested on my apartment wifi
+constexpr char wifiSsid[] = "NSA Security Van HQ";
 constexpr char wifiPassword[] = "windowstothehallway";
 
-const int servoPin = 5;
-const int PIN1 = 6;
+const int servoPin = 7;
+const int PIN1 = 8;
 
 Servo servo;
   
@@ -25,8 +25,10 @@ constexpr char page[] PROGMEM = R"html(
 </head>
 <body>
   <h1>Automated Dice Tower Control!</h1>
-  <p id="roll">Press the button to release the dice into the tower.</p>
+  <p id="roll"> </p>
   <button id="rollButton" onclick="update('/roll', 'roll', this)">Roll!</button>
+  <p id="conveyor"> </p>
+  <button id="conveyorButton" onclick="update('/conveyor', 'conveyor', this)">Turn on Conveyor!</button>
   <script>
     async function update(url, id, button) {
       button.disabled = true;
@@ -41,7 +43,6 @@ constexpr char page[] PROGMEM = R"html(
         button.disabled = false;
       }
     }
-    update('/roll', 'roll', document.getElementById('rollButton'));
   </script>
 </body>
 </html>
@@ -90,6 +91,12 @@ void releaseDice() {
     servo.write(0);
 }
 
+void turnConveyor() {
+    analogWrite(PIN1,255);
+    delay(5000);
+    analogWrite(PIN1,0);
+}
+
 void sendUpdate(bool (*update)(String&)) {
     String result;
     const bool success = update(result);
@@ -114,6 +121,10 @@ void setup() {
   server.on("/", HTTP_GET, []() { server.send_P(200, "text/html; charset=utf-8", page); });
   server.on("/roll", HTTP_GET, []() { 
         releaseDice();
+        server.send(200,"text/plain"," ");
+    });
+  server.on("/conveyor", HTTP_GET, []() { 
+        turnConveyor();
         server.send(200,"text/plain"," ");
     });
 }

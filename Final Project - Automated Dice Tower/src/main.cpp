@@ -7,8 +7,8 @@
 #include <WiFiClient.h>
 #include <time.h>
 
-constexpr char wifiSsid[] = "NSA Security Van HQ";
-constexpr char wifiPassword[] = "windowstothehallway";
+constexpr char wifiSsid[] = "MSOE-DEVICE";
+constexpr char wifiPassword[] = "The_husky44!";
 
 const int servoPin = 7;
 const int PIN1 = 8;
